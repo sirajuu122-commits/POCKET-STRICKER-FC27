@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Striker FC - Soccer Manager & Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Pocket Striker FC</div>
+    <div class="stats-bar">
+      <div class="stat-pill">Coins: <strong id="coin-display">250</strong></div>
+      <div class="stat-pill">Team Rating: <strong id="rating-display">60</strong></div>
+      <div class="stat-pill">Record: <strong id="record-display">0W - 0D - 0L</strong></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="match-tab">Play Match</button>
+    <button class="tab-btn" data-tab="squad-tab">My Squad (<span id="squad-count">5</span>/5)</button>
+    <button class="tab-btn" data-tab="market-tab">Transfer Market</button>
+  </nav>
+
+  <main class="container">
+    <!-- MATCH TAB -->
+    <section id="match-tab" class="tab-content active">
+      <div class="match-controls">
+        <label for="opponent-select">Select Opponent:</label>
+        <select id="opponent-select">
+          <option value="0">Sunday League FC (OVR 58) - Win Reward: 120 Coins</option>
+          <option value="1">Metro United (OVR 72) - Win Reward: 250 Coins</option>
+          <option value="2">Royal Madridistas (OVR 86) - Win Reward: 500 Coins</option>
+        </select>
+        <button id="start-match-btn" class="primary-btn">Kick Off (90s Sim)</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="team-box">
+          <span class="team-name">Your Club</span>
+          <span class="score" id="home-score">0</span>
+        </div>
+        <div class="clock-box">
+          <span id="match-minute">0'</span>
+          <span id="match-status" class="status-tag">Ready</span>
+        </div>
+        <div class="team-box">
+          <span class="score" id="away-score">0</span>
+          <span class="team-name" id="away-team-name">Sunday League FC</span>
+        </div>
+      </div>
+
+      <div class="pitch-wrapper">
+        <canvas id="pitch-canvas" width="760" height="420"></canvas>
+      </div>
+
+      <div class="feed-box">
+        <h3>Match Commentary</h3>
+        <ul id="match-log">
+          <li>Pick an opponent and press Kick Off to earn coins!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SQUAD TAB -->
+    <section id="squad-tab" class="tab-content">
+      <div class="section-header">
+        <h2>Starting 5-a-Side Lineup</h2>
+        <p>Your active players determine your Team Rating and goal-scoring odds.</p>
+      </div>
+      <div id="squad-grid" class="card-grid"></div>
+    </section>
+
+    <!-- MARKET TAB -->
+    <section id="market-tab" class="tab-content">
+      <div class="section-header">
+        <h2>Transfer Market</h2>
+        <p>Spend coins earned from matches to sign higher-rated stars. Buying a player replaces your lowest-rated player in that position.</p>
+      </div>
+      <div id="market-grid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
